@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Timesheet - Dashboard</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-clock"></i>
+                    <h2>Timesheet</h2>
+                </div>
+            </div>
+            <div class="sidebar-menu">
+                <ul>
+                    <li class="active">
+                        <a href="dashboard.html">
+                            <i class="fas fa-home"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" id="admin-btn" onclick="return false;">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Admin</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" id="projects-btn" onclick="return false;">
+                            <i class="fas fa-folder"></i>
+                            <span>Projects</span>
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+            <div class="sidebar-footer">
+                <a href="index.html" id="logout-btn" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="top-nav">
+                <div class="nav-left">
+                    <button id="toggle-sidebar">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h2>Employee Dashboard</h2>
+                </div>
+                <div class="nav-right">
+                    <div class="user-info">
+                        <span id="employee-name">Loading...</span>
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="hse-banner">
+                <h3>HEALTH SAFETY ENVIRONMENT</h3>
+            </div>
+
+            <div class="timesheet-summary">
+                <div class="summary-item">
+                    <div style="display: flex; justify-content: space-around; width: 100%; align-items: center;">
+                        <div class="approved" style="text-align: center;">
+                            <h4>Approved</h4>
+                            <p id="approved-count" style="color: #2ecc71;">0</p>
+                        </div>
+                        <div class="pending" style="text-align: center;">
+                            <h4>Pending</h4>
+                            <p id="pending-count" style="color: #f39c12;">0</p>
+                        </div>
+                        <div class="rejected" style="text-align: center;">
+                            <h4>Rejected</h4>
+                            <p id="rejected-count" style="color: #e74c3c;">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="summary-item summary" id="apply-leave-btn" style="cursor: pointer;">
+                    <h4>Apply Leave</h4>
+                    <p style="font-weight: bold; color: #3498db;">View</p>
+                </div>
+                <div id="leave-modal" class="modal">
+                    <div class="modal-content leave-modal-content">
+                        <div class="modal-header">
+                            <h2>Apply for Leave</h2>
+                            <span class="close-modal">&times;</span>
+                        </div>
+                        <div class="leave-status-grid">
+                            <div class="status-card">
+                                <h4>Total Leaves</h4>
+                                <p>20</p>
+                            </div>
+                            <div class="status-card">
+                                <h4>Available Leaves</h4>
+                                <p id="available-leaves">12</p>
+                            </div>
+                            <div class="status-card">
+                                <h4>Sick Leave</h4>
+                                <p>8</p>
+                            </div>
+                            <div class="status-card">
+                                <h4>Privilege Leave</h4>
+                                <p>10</p>
+                            </div>
+                            <div class="status-card">
+                                <h4>Pending Approval</h4>
+                                <p>2</p>
+                            </div>
+                        </div>
+                        <form id="leave-application-form">
+                            <div class="form-group">
+                                <label for="leave-type">Leave Type</label>
+                                <select id="leave-type" required>
+                                    <option value="">Select leave type...</option>
+                                    <option value="sick">Sick Leave</option>
+                                    <option value="casual">Casual Leave</option>
+                                    <option value="privilege">Privilege Leave</option>
+                                    <option value="lwp">Leave Without Pay (LWP)</option>
+                                    <option value="maternity">Maternity Leave</option>
+                                    <option value="paternity">Paternity Leave</option>
+                                    <option value="half_day">Half Day</option>
+                                </select>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="application-date">Date of Application</label>
+                                    <input type="date" id="application-date" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="from-date">From</label>
+                                    <input type="date" id="from-date" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="to-date">To</label>
+                                    <input type="date" id="to-date" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="team-leader">Team Leader</label>
+                                    <select id="team-leader" required>
+                                        <option value="">Select...</option>
+                                        <option value="ankita">Ankita Bongale</option>
+                                        <option value="vinayak">Vinayak Sutar</option>
+                                        <option value="nilesh">Nilesh Parashar</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="hr-contact">HR</label>
+                                    <select id="hr-contact" required>
+                                        <option value="">Select...</option>
+                                        <option value="ankita_hr">Ankita Bongale</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="leave-reason">Reason for leave</label>
+                                <textarea id="leave-reason" rows="3" placeholder="Please provide a reason..."
+                                    required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="leave-attachment">Attachment</label>
+                                <input type="file" id="leave-attachment">
+                                <small>(File should be less than 2 MB)</small>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Apply for Leave</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="summary-item summary" id="leave-approval-btn" style="cursor: pointer;">
+                    <h4>Leave Status</h4>
+                    <p style="font-weight: bold; color: #3498db;">View</p>
+                </div>
+
+                <div class="summary-item summary" id="approve-leaves-btn">
+                    <h4>Approve Leaves</h4>
+                    <p style="font-weight: bold; color: #3498db;">View</p>
+                </div>
+
+                <div class="summary-item summary" id="summary-card">
+                    <h4>Summary</h4>
+                    <p>View</p>
+                </div>
+            </div>
+
+            <div class="timesheet-form">
+                <div class="form-header">
+                    <h3>Weekly Timesheet</h3>
+                </div>
+                <div class="form-content">
+                    <div class="employee-info">
+                        <div class="info-group">
+                            <label for="employee-code">Employee Code</label>
+                            <input value="" type="text" id="employee-code" readonly>
+                        </div>
+                        <div class="info-group">
+                            <label for="employee-name-input">Name</label>
+                            <input type="text" id="employee-name-input" readonly>
+                        </div>
+                        <div class="info-group">
+                            <label for="department">Department</label>
+                            <select id="department">
+                                <option value="Select" selected disabled>Select</option>
+                                <option value="Health care">Health care</option>
+                                <option value="Health care & Business Dev">Health care & Business Dev</option>
+                                <option value="Projects">Projects</option>
+                                <option value="IT">IT</option>
+                                <option value="Process">Process</option>
+                                <option value="PHA">PHA</option>
+                                <option value="Loss Prevention">Loss Prevention</option>
+                                <option value="Loss Prevention, Process">Loss Prevention, Process</option>
+                                <option value="E & I">E & I</option>
+                                <option value="Business Development">Business Development</option>
+                                <option value="Admin - Accounts">Admin - Accounts</option>
+                                <option value="HR">HR</option>
+                            </select>
+                        </div>
+                        <div class="info-group">
+                            <label for="week-start-date">Week Start Date</label>
+                            <input type="date" id="week-start-date">
+                        </div>
+                        <div class="info-group">
+                            <label for="week-end-date">Week End Date</label>
+                            <input type="date" id="week-end-date">
+                        </div>
+                    </div>
+
+                    <div class="timesheet-table-container">
+                        <table class="timesheet-table">
+                            <thead>
+                                <tr>
+                                    <th>SR.NO</th>
+                                    <th>PROJECT CODE</th>
+                                    <th>LOCATION</th>
+                                    <th>MON<br><span id="date-mon" class="day-date"></span></th>
+                                    <th>TUE<br><span id="date-tue" class="day-date"></span></th>
+                                    <th>WED<br><span id="date-wed" class="day-date"></span></th>
+                                    <th>THU<br><span id="date-thu" class="day-date"></span></th>
+                                    <th>FRI<br><span id="date-fri" class="day-date"></span></th>
+                                    <th class="weekend">SAT<br><span id="date-sat" class="day-date"></span></th>
+                                    <th class="weekend">SUN<br><span id="date-sun" class="day-date"></span></th>
+                                    <th>ACTION</th>
+                                </tr>
+                            </thead>
+                            <tbody id="timesheet-body">
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td colspan="3" class="text-right">Total</td>
+                                    <td id="total-mon"><span class="normal-hours">0</span>/<span
+                                            class="overtime-hours">0</span></td>
+                                    <td id="total-tue"><span class="normal-hours">0</span>/<span
+                                            class="overtime-hours">0</span></td>
+                                    <td id="total-wed"><span class="normal-hours">0</span>/<span
+                                            class="overtime-hours">0</span></td>
+                                    <td id="total-thu"><span class="normal-hours">0</span>/<span
+                                            class="overtime-hours">0</span></td>
+                                    <td id="total-fri"><span class="normal-hours">0</span>/<span
+                                            class="overtime-hours">0</span></td>
+                                    <td id="total-sat"><span class="normal-hours">0</span>/<span
+                                            class="overtime-hours">0</span></td>
+                                    <td id="total-sun"><span class="normal-hours">0</span>/<span
+                                            class="overtime-hours">0</span></td>
+                                    <td id="total-week"></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+
+                    <div class="form-actions">
+                        <button id="add-row-btn" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Add Row
+                        </button>
+                        <button id="save-timesheet-btn" class="btn btn-info">
+                            <i class="fas fa-save"></i> Save Timesheet
+                        </button>
+                        <button id="submit-timesheet-btn" class="btn btn-success">
+                            <i class="fas fa-check"></i> Submit Timesheet
+                        </button>
+                        <button id="request-refill-btn" class="btn btn-warning" style="display: none;">
+                            <i class="fas fa-history"></i> Request to Refill
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="hours-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Enter Work Hours</h2>
+            <form id="hours-form">
+                <div class="form-group">
+                    <label for="hours-type">Select Hours Type:</label>
+                    <select id="hours-type" required>
+                        <option value="normal">Normal Hours</option>
+                        <option value="overtime">Overtime Hours</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="work-hours">Enter Hours:</label>
+                    <input type="number" id="work-hours" min="0" step="0.5" required>
+                </div>
+                <div class="form-group">
+                    <label for="activity-code">Activity Code:</label>
+                    <select id="activity-code" required>
+                        <option value="">Select Activity</option>
+                        <option value="MISC">Miscellaneous Activity</option>
+                        <option value="DEV">Development</option>
+                        <option value="TEST">Testing</option>
+                        <option value="MEET">Meeting</option>
+                        <option value="TRAIN">Training</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="work-remark">Remark:</label>
+                    <input type="text" id="work-remark" placeholder="Enter remark (optional)">
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="access-denied-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Access Denied</h2>
+            <p>You don't have access to this section.</p>
+            <div class="modal-actions">
+                <button id="close-access-modal" class="btn btn-primary">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="summary-modal" class="modal">
+        <div class="modal-content summary-modal-content">
+            <div class="modal-header">
+                <h2>Monthly Timesheet Summary</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="summary-calendar">
+                <div class="calendar-nav">
+                    <button id="prev-month-btn" class="nav-arrow">&lt;</button>
+                    <span id="calendar-month-year"></span> <button id="next-month-btn" class="nav-arrow">&gt;</button>
+                </div>
+                <div class="calendar-grid">
+                    <div class="day-header">Mon</div>
+                    <div class="day-header">Tue</div>
+                    <div class="day-header">Wed</div>
+                    <div class="day-header">Thu</div>
+                    <div class="day-header">Fri</div>
+                    <div class="day-header weekend">Sat</div>
+                    <div class="day-header weekend">Sun</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="leave-approval-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Leave Approval Status</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div id="leave-requests-container" class="modal-body">
+                <div class="leave-request-card">
+                    <p><strong>Your Annual Leave Request</strong></p>
+                    <p>Annual Leave | Dates: 2025-10-20 to 2025-10-22</p>
+                    <p>Reason: Family wedding in Delhi.</p>
+                    <div class="actions">
+                        <button class="status-btn pending-btn">Pending</button>
+                    </div>
+                </div>
+                <div class="leave-request-card">
+                    <p><strong>Your Sick Leave Request</strong></p>
+                    <p>Sick Leave | Dates: 2025-10-24 to 2025-10-24</p>
+                    <p>Reason: Fever and cold.</p>
+                    <div class="actions">
+                        <button class="status-btn approved-btn">Approved</button>
+                    </div>
+                </div>
+                <div class="leave-request-card">
+                    <p><strong>Your Vacation Request</strong></p>
+                    <p>Diwali vacation. | Dates: 2025-11-01 to 2025-11-05</p>
+                    <p>Reason: Diwali vacation.</p>
+                    <div class="actions">
+                        <button class="status-btn rejected-btn">Rejected</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- **** APPROVE LEAVES MODAL UPDATED **** -->
+    <div id="approve-leaves-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Approve Leave Requests</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div id="leave-approval-list-container" class="modal-body">
+                <!-- Example 1: With attachment -->
+                <div class="leave-request-card admin-approval-card">
+                    <div class="leave-request-info">
+                        <p><strong>Keshav Mane</strong> (Sick Leave)</p>
+                        <p class="leave-dates">
+                            <span>Applied: 2025-10-19</span> | 
+                            <span>From: 2025-10-20</span> To: <span>2025-10-22</span>
+                        </p>
+                        <p>Reason: Not feeling well, doctor's appointment scheduled.</p>
+                    </div>
+                    <div class="actions">
+                        <button class="status-btn preview-action-btn">Preview</button>
+                        <button class="status-btn approve-action-btn">Approve</button>
+                        <button class="status-btn reject-action-btn">Reject</button>
+                    </div>
+                </div>
+                <!-- Example 2: With attachment -->
+                <div class="leave-request-card admin-approval-card">
+                    <div class="leave-request-info">
+                        <p><strong>Jane Smith</strong> (Privilege Leave)</p>
+                         <p class="leave-dates">
+                            <span>Applied: 2025-10-21</span> | 
+                            <span>From: 2025-11-10</span> To: <span>2025-11-15</span>
+                        </p>
+                        <p>Reason: Family vacation to the mountains.</p>
+                    </div>
+                    <div class="actions">
+                        <button class="status-btn preview-action-btn">Preview</button>
+                        <button class="status-btn approve-action-btn">Approve</button>
+                        <button class="status-btn reject-action-btn">Reject</button>
+                    </div>
+                </div>
+                 <!-- Example 3: No attachment -->
+                 <div class="leave-request-card admin-approval-card">
+                    <div class="leave-request-info">
+                        <p><strong>John Doe</strong> (Casual Leave)</p>
+                        <p class="leave-dates">
+                            <span>Applied: 2025-10-22</span> | 
+                            <span>From: 2025-10-25</span> To: <span>2025-10-25</span>
+                        </p>
+                        <p>Reason: Personal emergency at home.</p>
+                    </div>
+                    <div class="actions">
+                        <button class="status-btn preview-action-btn">Preview</button>
+                        <button class="status-btn approve-action-btn">Approve</button>
+                        <button class="status-btn reject-action-btn">Reject</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>
+
